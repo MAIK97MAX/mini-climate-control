@@ -1,22 +1,186 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Climate</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MMD Smart Climate Control</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="temp"><span id="temp">--</span>&deg;C</div>
-  <div class="hum"><span id="hum">--</span> %</div>
 
-  <div class="mode">Mode: <span id=mode>--</span></div>
-  <div class="button">
-    <button onClick="setMode('off')">Off</button>
-    <button onClick="setMode('cooling')">Cooling</button>
-    <button onClick="setMode('heating')">Heating</button>
-  </div>
+    <div class="layout">
 
-  <script src="app.js"></script>
+        <aside class="sidebar">
+
+            <div class="brand">
+                <img class="brand_logo" src="assets/logo.png" alt="MMD Smart Climate Control">
+
+                <div>
+                    <h2 class="sidebar_title">Raumklima</h2>
+                    <p class="brand_subtitle">Smart Climate Control</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <button class="menu_item active">Dashboard</button>
+                <button class="menu_item">Steuerung</button>
+                <button class="menu_item">Messwerte</button>
+                <button class="menu_item">Einstellungen</button>
+            </nav>
+
+            <div class="sidebar_status">
+                <span class="status_dot"></span>
+                System online
+            </div>
+
+        </aside>
+
+
+        <main class="main_content">
+
+            <header class="topbar">
+
+                <p>Raumklima-System</p>
+
+                <div class="system_active">
+                    <span class="status_dot"></span>
+                    System aktiv
+                </div>
+
+            </header>
+
+
+            <div class="content">
+
+                <section class="page_header">
+                    <p class="eyebrow">ÜBERSICHT</p>
+                    <h1>Dashboard</h1>
+                    <p>Aktueller Zustand und Steuerung des Raumklimas.</p>
+                </section>
+
+
+                <section class="main_values">
+
+                    <div class="card">
+                        <p class="card_title">Temperatur</p>
+
+                        <p class="value">
+                            <span id="currentTemperature">22.4</span>
+                            <span class="unit">°C</span>
+                        </p>
+
+                        <p class="card_info">
+                            Sollwert:
+                            <strong>23 °C</strong>
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <p class="card_title">Luftfeuchtigkeit</p>
+
+                        <p class="value">
+                            <span id="humidityValue">48</span>
+                            <span class="unit">%</span>
+                        </p>
+
+                        <p class="card_info status_good">
+                            Normaler Bereich
+                        </p>
+                    </div>
+
+
+                    <div class="card">
+                        <p class="card_title">Solltemperatur</p>
+
+                        <div class="target_control">
+
+                            <p class="value">
+                                <span id="targetTemperature">23</span>
+                                <span class="unit">°C</span>
+                            </p>
+
+                            <div class="temperature_buttons">
+                                <button id="temperatureUp">+</button>
+                                <button id="temperatureDown">−</button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <section class="status_grid">
+
+                    <div class="status_card">
+                        <p class="status_title">Systemstatus</p>
+                        <p class="status_value green">Aktiv</p>
+                    </div>
+
+                    <div class="status_card">
+                        <p class="status_title">Modus</p>
+                        <p class="status_value" id="modeStatus">Aus</p>
+                    </div>
+
+                    <div class="status_card">
+                        <p class="status_title">Lüfter</p>
+                        <p class="status_value">Stufe 2</p>
+                    </div>
+
+                    <div class="status_card">
+                        <p class="status_title">Heizung</p>
+                        <p class="status_value">Aus</p>
+                    </div>
+
+                    <div class="status_card">
+                        <p class="status_title">Sensoren</p>
+                        <p class="status_value green">Verbunden</p>
+                    </div>
+
+                </section>
+
+
+<section class="quick_control">
+
+    <div class="quick_description">
+        <p class="card_title">Schnellsteuerung</p>
+        <p>Betriebsmodus direkt auswählen.</p>
+    </div>
+
+    <div class="mode_buttons">
+
+        <button class="mode_button off"
+                onclick="setMode('off')">
+            OFF
+        </button>
+
+        <button class="mode_button cooling"
+                onclick="setMode('cooling')">
+            COOLING
+        </button>
+
+        <button class="mode_button heating"
+                onclick="setMode('heating')">
+            HEATING
+        </button>
+
+    </div>
+
+</section>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
